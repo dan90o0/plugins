@@ -14,7 +14,7 @@
 MoviePilot → 设置 → 插件 → 插件仓库，填入本仓库的 GitHub 地址：
 
 ```
-https://github.com/<你的用户名>/<仓库名>
+https://github.com/dan90o0/moviepilot-plugins
 ```
 
 然后在插件市场里搜索「媒体库自动添加」或「订阅集数对账」安装。

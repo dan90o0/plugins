@@ -66,7 +66,7 @@ class LibraryAutoAdd(_PluginBase):
     plugin_desc = "扫描下载目录，把新出现的分类目录自动加成 Emby 媒体库，并补齐库封面。"
     plugin_icon = ""
     plugin_version = "1.0"
-    plugin_author = "local"
+    plugin_author = "dan90o0"
     author_url = ""
     plugin_config_prefix = "libraryautoadd_"
     plugin_order = 87
