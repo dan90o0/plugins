@@ -1,0 +1,28 @@
+{
+  "LibraryAutoAdd": {
+    "name": "媒体库自动添加",
+    "description": "扫描下载目录，把新出现的分类目录自动添加为 Emby 媒体库，并补齐缺失的库封面。",
+    "labels": "媒体库",
+    "version": "1.0",
+    "author": "TODO",
+    "level": 1,
+    "v3": false,
+    "release": true,
+    "history": {
+      "v1.0": "首个版本：目录扫描建库、四格拼贴封面自动生成"
+    }
+  },
+  "SubscribeReconcile": {
+    "name": "订阅集数对账",
+    "description": "以 strm 文件与 Emby 条目为准，定时校正 MoviePilot 订阅的已下载集数与缺失集数。",
+    "labels": "订阅",
+    "version": "1.0",
+    "author": "TODO",
+    "level": 1,
+    "v3": false,
+    "release": true,
+    "history": {
+      "v1.0": "首个版本：三方比对（Emby / strm / 转存记录）、只改 note 与 lack_episode"
+    }
+  }
+}
