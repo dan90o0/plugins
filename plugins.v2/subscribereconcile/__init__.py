@@ -49,7 +49,20 @@ from app.plugins import _PluginBase
 from app.schemas.types import NotificationType
 
 # 实际执行对账的脚本（逻辑单一实现，插件只负责调度与展示）
-RECONCILE_SCRIPT = "/opt/sub_reconcile.py"
+# 打包进插件目录，跟随插件一起从市场安装/更新；仍兼容旧的 /opt/sub_reconcile.py 部署
+_PLUGIN_DIR = Path(__file__).parent
+_BUNDLED_SCRIPT = _PLUGIN_DIR / "sub_reconcile.py"
+LEGACY_SCRIPT = Path("/opt/sub_reconcile.py")
+
+
+def _resolve_script() -> Path:
+    """优先用插件自带的脚本，其次回退到 /opt 下的旧部署。"""
+    if _BUNDLED_SCRIPT.exists():
+        return _BUNDLED_SCRIPT
+    return LEGACY_SCRIPT
+
+
+RECONCILE_SCRIPT = str(_resolve_script())
 # 脚本把明细写到这个文件，插件读取后展示
 RESULT_JSON = "/tmp/sub_reconcile_result.json"
 # 单次执行超时（秒）
@@ -72,7 +85,7 @@ class SubscribeReconcile(_PluginBase):
     # 插件图标
     plugin_icon = ""
     # 插件版本
-    plugin_version = "1.0"
+    plugin_version = "1.1"
     # 插件作者
     plugin_author = "dan90o0"
     # 作者主页

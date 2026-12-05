@@ -1,3 +1,19 @@
+# 真实凭据，永不入库
+scripts/backup/webdav.conf
+.env
+*.env
+
+# 运行时产物
+*.log
+*.db
+*.db-wal
+*.db-shm
+staging/
+.snap/
+*.tachibk
+
+# 系统垃圾
 __pycache__/
 *.pyc
 .DS_Store
+Thumbs.db
