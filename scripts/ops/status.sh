@@ -30,10 +30,15 @@ awk '{printf "内存 已用 %.0fMB / 上限 %.0fMB\n", $1/1048576, '"$(cat /sys/
 df -h / | tail -1 | awk '{printf "磁盘 可用 %s\n", $4}'
 echo
 echo "────── 公网 ──────"
-for h in manga emby mp qdav; do
-  code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 12 "https://$h.spicesz.dpdns.org/" 2>/dev/null)
-  printf "  %-8s %s\n" "$h" "${code:-超时}"
-done
+# 需要外网探活时先 export DOMAIN_SUFFIX=example.com，子域名为 manga/emby/mp/qdav
+if [ -n "${DOMAIN_SUFFIX:-}" ]; then
+  for h in manga emby mp qdav; do
+    code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 12 "https://$h.$DOMAIN_SUFFIX/" 2>/dev/null)
+    printf "  %-8s %s\n" "$h" "${code:-超时}"
+  done
+else
+  echo "  (未设置 DOMAIN_SUFFIX，跳过)"
+fi
 echo
 echo "────── 备份 ──────"
 tail -2 /opt/backup/backup.log 2>/dev/null || echo "  (无记录)"

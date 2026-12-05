@@ -6,10 +6,11 @@
 """
 import sqlite3, os, sys, json, time, urllib.request, urllib.parse, shutil
 
-MEDIA_ROOT = "/opt/mp/media"
-DB_LIVE = "/opt/emby/programdata/data/library.db"
-DB_COPY = "/tmp/poster_db.db"
-TMDB_KEY = "f6bd687ffa63cd282b6ff2c6877f2669"
+MEDIA_ROOT = os.environ.get("MP_MEDIA_ROOT", "/opt/mp/media")
+DB_LIVE = os.environ.get("EMBY_DB", "/opt/emby/programdata/data/library.db")
+DB_COPY = os.environ.get("POSTER_DB_COPY", "/tmp/poster_db.db")
+# Emby 客户端内置的 TMDB API Key，公开常量，不是私钥
+TMDB_KEY = os.environ.get("TMDB_KEY", "f6bd687ffa63cd282b6ff2c6877f2669")
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; poster-fill/1.0)"}
 stats = {"ok": 0, "skip": 0, "fail": 0, "notfound": 0}
